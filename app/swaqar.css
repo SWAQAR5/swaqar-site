@@ -425,6 +425,25 @@ section{position:relative;padding:104px 0}
 .id-col-yes .id-txt{font-size:.83rem;color:rgba(255,255,255,.7);line-height:1.5;text-align:left}
 .id-col-no .id-txt{font-size:.83rem;color:var(--body);line-height:1.5;text-align:left}
 
+/* Registered entities (Identity section) — label/value rows on the existing .id-col-yes surface. */
+.reg-block{margin-top:72px;scroll-margin-top:96px}
+.reg-h{font-family:var(--serif);font-size:clamp(20px,2vw,30px);font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:0}
+.reg-grid{margin-top:32px}
+.reg-name{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--white);margin-bottom:20px;line-height:1.25}
+.reg-facts{margin:0}
+.reg-fact{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.reg-fact:last-child{border-bottom:none}
+.reg-fact dt{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:600;line-height:1.6}
+.reg-fact dd{margin:0;font-size:.83rem;color:rgba(255,255,255,.82);line-height:1.5;overflow-wrap:anywhere}
+.reg-fact dd.reg-id{font-variant-numeric:tabular-nums;letter-spacing:.04em;font-weight:500;color:var(--white)}
+.foot-legal.foot-reg{text-align:start;margin-top:-8px}
+.foot-reg a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(184,146,58,.35)}
+.foot-reg a:hover,.foot-reg a:focus-visible{color:var(--gold)}
+@media(max-width:768px){
+  .reg-grid{grid-template-columns:1fr}
+  .reg-fact{grid-template-columns:1fr;gap:4px}
+}
+
 /* Identity corridor diagram (Stage 4 batch 2, item 1) — CATEGORY-CRITICAL geometry: the rail
    (SWAQAR) and the corridor (licensed actors) are two separate grid rows/tracks that never
    touch, matching the non-custodial lock this diagram exists to illustrate. */

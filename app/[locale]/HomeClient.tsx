@@ -257,6 +257,36 @@ export default function HomeClient({ locale }: { locale: string }) {
             <div className="gov-note-tag">{tx(t.identity.revenueTag, lang)}</div>
             <p className="gov-note-txt">{tx(t.identity.revenueTxt, lang)}</p>
           </div>
+
+          {/* Registered entities — facts from the CFCE Limbe attestations (see translations.ts
+              `registration`). Reuses the .id-grid / .id-col-yes surfaces; only the label/value
+              rows (.reg-*) are new styling. */}
+          <div className="reg-block" id="registered">
+            <div className="sec-tag r"><div className="sec-tag-line"></div><span className="sec-tag-txt">{tx(t.registration.tag, lang)}</span></div>
+            <h3 className="reg-h r" data-d="1">{tx(t.registration.heading, lang)}</h3>
+            <div className="id-grid reg-grid r" data-d="2">
+              {([
+                { name: 'SWAQAR Group Limited', role: t.registration.roleGroup, regNo: 'TPI/RC/BUA/2026/B/0267', niu: 'M082618918131P', date: t.registration.groupDate, acts: t.registration.groupActivities },
+                { name: 'SWAQAR Trade Limited', role: t.registration.roleTrade, regNo: 'TPI/RC/BUA/2026/B/0319', niu: 'M102619038704A', date: t.registration.tradeDate, acts: t.registration.tradeActivities },
+              ]).map((e) => (
+                <div className="id-col id-col-yes" key={e.name}>
+                  <div className="id-col-head">{tx(e.role, lang)}</div>
+                  <div className="reg-name">{e.name}</div>
+                  <dl className="reg-facts">
+                    <div className="reg-fact"><dt>{tx(t.registration.regNo, lang)}</dt><dd dir="ltr" className="reg-id">{e.regNo}</dd></div>
+                    <div className="reg-fact"><dt>{tx(t.registration.niu, lang)}</dt><dd dir="ltr" className="reg-id">{e.niu}</dd></div>
+                    <div className="reg-fact"><dt>{tx(t.registration.registered, lang)}</dt><dd>{tx(e.date, lang)}</dd></div>
+                    <div className="reg-fact"><dt>{tx(t.registration.office, lang)}</dt><dd>{tx(t.registration.officeValue, lang)}</dd></div>
+                    <div className="reg-fact"><dt>{tx(t.registration.activities, lang)}</dt><dd>{tx(e.acts, lang)}</dd></div>
+                  </dl>
+                </div>
+              ))}
+            </div>
+            <div className="gov-note r" data-d="3" style={{marginTop:'32px'}}>
+              <div className="gov-note-tag">{tx(t.registration.noteTag, lang)}</div>
+              <p className="gov-note-txt">{tx(t.registration.noteTxt, lang)}</p>
+            </div>
+          </div>
         </div>
       </section>
 

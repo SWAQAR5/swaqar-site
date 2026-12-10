@@ -549,7 +549,7 @@ export const t = {
       fr: 'SWAQAR Trade est une Couche de Coordination Commerciale à gouvernance structurée et non-dépositaire. Ce site est uniquement destiné à l\'information institutionnelle et ne constitue en aucun cas une offre, une sollicitation, une recommandation ou un conseil en investissement. SWAQAR Trade ne détient pas de fonds, ne détient pas de titre de propriété sur des marchandises, ne possède pas de fret, n\'exploite pas d\'actifs logistiques, n\'agit pas en tant que courtier, négociant ou agent commercial, et ne se substitue pas aux opérateurs financiers, bancaires, douaniers ou logistiques réglementés. L\'engagement avec SWAQAR Trade est soumis à un examen juridique selon la juridiction, à une diligence raisonnable validée par des conseillers pour chaque juridiction, et à l\'approbation de la gouvernance institutionnelle. Réservé aux publics institutionnels.',
       zh: 'SWAQAR Trade 是一个以治理为主导、非托管的贸易协调层。本网站仅用于机构信息用途，不构成任何形式的要约、招揽、推荐或投资建议。SWAQAR Trade 不托管资金、不持有货物所有权、不拥有货载、不运营物流资产、不担任经纪商、交易商或商业代理，也不替代受监管的金融、银行、海关或物流运营方。与 SWAQAR Trade 的任何参与均须接受相应司法管辖区的法律审查、经顾问核验的尽职调查，以及机构治理批准。仅面向机构受众。',
     },
-    copyright: { en: 'SWAQAR Group · All rights reserved', ar: 'SWAQAR Group · جميع الحقوق محفوظة', fr: 'SWAQAR Group · Tous droits réservés', zh: 'SWAQAR Group · 版权所有' },
+    copyright: { en: 'SWAQAR Group Limited · All rights reserved', ar: 'SWAQAR Group Limited · جميع الحقوق محفوظة', fr: 'SWAQAR Group Limited · Tous droits réservés', zh: 'SWAQAR Group Limited · 版权所有' },
     parentLink: { en: 'Part of SWAQAR Group', ar: 'جزء من SWAQAR Group', fr: 'Filiale de SWAQAR Group', zh: 'SWAQAR Group 旗下机构' },
     footerLinks: {
       corridorArch: { en: 'Corridor Architecture', ar: 'هيكل الممرات', fr: 'Architecture des Corridors', zh: '通道架构' },
@@ -572,6 +572,57 @@ export const t = {
       ar: ['خفيف الأصول', 'غير وصائي', 'تحت حوكمة التحقق'],
       fr: ['Actifs Légers', 'Non-Dépositaire', 'Gouverné par la Vérification'],
       zh: ['轻资产', '非托管', '核验治理'],
+    },
+  },
+
+  // ── REGISTERED ENTITIES (NEW — 2026-12) ──
+  // Source: CFCE Limbe "Attestation of Business Creation" certificates supplied by the owner
+  // (SWAQAR Group Limited, 28 Aug 2026; SWAQAR Trade Limited, 16 Oct 2026). Identifiers are
+  // copied verbatim from the certificates and are not translated. ar/fr/zh are NEW and
+  // unreviewed — flag for the professional reviewers' next pass. Registration does not change
+  // the Phase I / "not yet operationally active" status, so that copy is left untouched.
+  registration: {
+    tag: { en: 'Registered Entities', ar: 'الكيانات المسجلة', fr: 'Entités Enregistrées', zh: '注册实体' },
+    heading: {
+      en: 'Incorporated in the Republic of Cameroon.',
+      ar: 'مؤسَّسة في جمهورية الكاميرون.',
+      fr: 'Constituées en République du Cameroun.',
+      zh: '于喀麦隆共和国注册成立。',
+    },
+    roleGroup: { en: 'Parent Company', ar: 'الشركة الأم', fr: 'Société Mère', zh: '母公司' },
+    roleTrade: { en: 'Trade Coordination Layer', ar: 'طبقة تنسيق التجارة', fr: 'Couche de Coordination Commerciale', zh: '贸易协调层' },
+    regNo: { en: 'Business Registration No.', ar: 'رقم السجل التجاري', fr: 'N° du Registre de Commerce', zh: '商业登记号' },
+    niu: { en: 'Taxpayer No. (NIU)', ar: 'الرقم الضريبي (NIU)', fr: 'N° Contribuable (NIU)', zh: '纳税人识别号 (NIU)' },
+    registered: { en: 'Registered', ar: 'تاريخ التسجيل', fr: 'Date d\'enregistrement', zh: '注册日期' },
+    office: { en: 'Registered Office', ar: 'المقر المسجل', fr: 'Siège Social', zh: '注册地址' },
+    officeValue: { en: 'Vasingi Quarters, Buea, Cameroon', ar: 'حي فاسينغي، بويا، الكاميرون', fr: 'Quartier Vasingi, Buea, Cameroun', zh: '喀麦隆布埃亚 Vasingi 区' },
+    activities: { en: 'Main Activities', ar: 'الأنشطة الرئيسية', fr: 'Activités Principales', zh: '主要业务' },
+    groupDate: { en: '28 August 2026', ar: '28 أغسطس 2026', fr: '28 août 2026', zh: '2026年8月28日' },
+    tradeDate: { en: '16 October 2026', ar: '16 أكتوبر 2026', fr: '16 octobre 2026', zh: '2026年10月16日' },
+    groupActivities: {
+      en: 'Guidance, information, mobility, visibility, logistics coordination, customer services and other commercial solutions.',
+      ar: 'التوجيه والمعلومات والتنقل والظهور وتنسيق الخدمات اللوجستية وخدمة العملاء وحلول تجارية أخرى.',
+      fr: 'Orientation, information, mobilité, visibilité, coordination logistique, service client et autres solutions commerciales.',
+      zh: '咨询指导、信息、出行、品牌曝光、物流协调、客户服务及其他商业解决方案。',
+    },
+    tradeActivities: {
+      en: 'Trade facilitation and cross-border commerce; developing and managing trade corridors.',
+      ar: 'تيسير التجارة والتجارة العابرة للحدود؛ تطوير ممرات التجارة وإدارتها.',
+      fr: 'Facilitation des échanges et commerce transfrontalier ; développement et gestion de corridors commerciaux.',
+      zh: '贸易便利化与跨境商务；开发与管理贸易通道。',
+    },
+    noteTag: { en: 'Registration Note', ar: 'ملاحظة التسجيل', fr: 'Note d\'Enregistrement', zh: '注册说明' },
+    noteTxt: {
+      en: 'Both companies hold an Attestation of Business Creation issued by the Enterprise Creation Procedure Centre for the South West, Limbe (CFCE), under the Small and Medium-Sized Enterprises Promotion Agency (APME). Incorporation does not alter SWAQAR\'s Phase I status: no corridor is operationally active.',
+      ar: 'تحمل الشركتان شهادة إنشاء مؤسسة صادرة عن مركز إجراءات إنشاء المؤسسات للجنوب الغربي، ليمبي (CFCE)، التابع لوكالة ترقية المؤسسات الصغيرة والمتوسطة (APME). لا يغيّر التأسيس وضع سواقر في المرحلة الأولى: لا يوجد ممر نشط تشغيلياً.',
+      fr: 'Les deux sociétés détiennent une Attestation de Création d\'Entreprise délivrée par le Centre de Formalités de Création d\'Entreprise du Sud-Ouest, Limbe (CFCE), relevant de l\'Agence de Promotion des Petites et Moyennes Entreprises (APME). La constitution ne modifie pas le statut de Phase I de SWAQAR : aucun corridor n\'est opérationnellement actif.',
+      zh: '两家公司均持有由中小企业促进局 (APME) 下属西南大区林贝企业设立手续中心 (CFCE) 颁发的企业设立证明。公司注册不改变 SWAQAR 的第一阶段状态：目前尚无任何通道处于实际运营状态。',
+    },
+    footerLine: {
+      en: 'SWAQAR Group Limited · Reg. TPI/RC/BUA/2026/B/0267 · SWAQAR Trade Limited · Reg. TPI/RC/BUA/2026/B/0319 · Buea, Republic of Cameroon',
+      ar: 'SWAQAR Group Limited · سجل TPI/RC/BUA/2026/B/0267 · SWAQAR Trade Limited · سجل TPI/RC/BUA/2026/B/0319 · بويا، جمهورية الكاميرون',
+      fr: 'SWAQAR Group Limited · RC TPI/RC/BUA/2026/B/0267 · SWAQAR Trade Limited · RC TPI/RC/BUA/2026/B/0319 · Buea, République du Cameroun',
+      zh: 'SWAQAR Group Limited · 登记号 TPI/RC/BUA/2026/B/0267 · SWAQAR Trade Limited · 登记号 TPI/RC/BUA/2026/B/0319 · 喀麦隆共和国布埃亚',
     },
   },
 
