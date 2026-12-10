@@ -23,6 +23,7 @@ export default function SiteFooter({ locale }: { locale: string }) {
           <div className="foot-col"><h3>{tx(t.footer.corridorRegions, lang)}</h3><ul><li><a href={`/${locale}#corridors`}>{tx(t.footer.footerLinks.africaME, lang)}</a></li><li><a href={`/${locale}#corridors`}>{tx(t.footer.footerLinks.meAsia, lang)}</a></li><li><a href={`/${locale}#corridors`}>{tx(t.footer.footerLinks.africaAsia, lang)}</a></li><li><a href={`/${locale}/model`}>{tx(t.footer.footerLinks.gateProcess, lang)}</a></li></ul></div>
         </div>
         <p className="foot-legal">{tx(t.footer.legal, lang)}</p>
+        <p className="foot-legal foot-reg"><a href={`/${locale}#registered`}>{tx(t.registration.footerLine, lang)}</a></p>
         <div className="foot-btm">
           <div style={{display:'flex',gap:'24px',alignItems:'center',flexWrap:'wrap'}}>
             <span className="foot-copy">© {new Date().getFullYear()} {tx(t.footer.copyright, lang)}</span>
