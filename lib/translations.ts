@@ -566,6 +566,9 @@ export const t = {
       gateProcess: { en: '4-Gate Process', ar: 'عملية البوابات الأربع', fr: 'Processus à 4 Portes', zh: '四关流程' },
     },
     privacyPolicy: { en: 'Privacy Policy', ar: 'سياسة الخصوصية', fr: 'Politique de Confidentialité', zh: '隐私政策' },
+    // NEW (2026-12) link labels for the English-only legal pages — unreviewed ar/fr/zh.
+    legalNotice: { en: 'Legal Notice', ar: 'الإشعار القانوني', fr: 'Mentions Légales', zh: '法律声明' },
+    termsOfUse: { en: 'Terms of Use', ar: 'شروط الاستخدام', fr: 'Conditions d\'Utilisation', zh: '使用条款' },
     secondaryLine: { en: 'Counsel-Cleared · Governance-Led · Non-Custodial', ar: 'معتمد من المستشارين · بقيادة الحوكمة · غير وصائي', fr: 'Validé par des Conseillers · Piloté par la Gouvernance · Non-Dépositaire', zh: '经顾问核验 · 治理主导 · 非托管' },
     badges: {
       en: ['Asset-Light', 'Non-Custodial', 'Verification-Governed'],
@@ -579,26 +582,9 @@ export const t = {
   // Source: CFCE Limbe "Attestation of Business Creation" certificates supplied by the owner
   // (SWAQAR Group Limited, 28 Aug 2026; SWAQAR Trade Limited, 16 Oct 2026). Identifiers are
   // copied verbatim from the certificates and are not translated. ar/fr/zh are NEW and
-  // unreviewed — flag for the professional reviewers' next pass. Registration does not change
-  // the Phase I / "not yet operationally active" status, so that copy is left untouched.
+  // unreviewed — flag for the professional reviewers' next pass. Used by the footer line
+  // (footerLine) and the Legal Notice page (activities, English).
   registration: {
-    tag: { en: 'Registered Entities', ar: 'الكيانات المسجلة', fr: 'Entités Enregistrées', zh: '注册实体' },
-    heading: {
-      en: 'Incorporated in the Republic of Cameroon.',
-      ar: 'مؤسَّسة في جمهورية الكاميرون.',
-      fr: 'Constituées en République du Cameroun.',
-      zh: '于喀麦隆共和国注册成立。',
-    },
-    roleGroup: { en: 'Parent Company', ar: 'الشركة الأم', fr: 'Société Mère', zh: '母公司' },
-    roleTrade: { en: 'Trade Coordination Layer', ar: 'طبقة تنسيق التجارة', fr: 'Couche de Coordination Commerciale', zh: '贸易协调层' },
-    regNo: { en: 'Business Registration No.', ar: 'رقم السجل التجاري', fr: 'N° du Registre de Commerce', zh: '商业登记号' },
-    niu: { en: 'Taxpayer No. (NIU)', ar: 'الرقم الضريبي (NIU)', fr: 'N° Contribuable (NIU)', zh: '纳税人识别号 (NIU)' },
-    registered: { en: 'Registered', ar: 'تاريخ التسجيل', fr: 'Date d\'enregistrement', zh: '注册日期' },
-    office: { en: 'Registered Office', ar: 'المقر المسجل', fr: 'Siège Social', zh: '注册地址' },
-    officeValue: { en: 'Vasingi Quarters, Buea, Cameroon', ar: 'حي فاسينغي، بويا، الكاميرون', fr: 'Quartier Vasingi, Buea, Cameroun', zh: '喀麦隆布埃亚 Vasingi 区' },
-    activities: { en: 'Main Activities', ar: 'الأنشطة الرئيسية', fr: 'Activités Principales', zh: '主要业务' },
-    groupDate: { en: '28 August 2026', ar: '28 أغسطس 2026', fr: '28 août 2026', zh: '2026年8月28日' },
-    tradeDate: { en: '16 October 2026', ar: '16 أكتوبر 2026', fr: '16 octobre 2026', zh: '2026年10月16日' },
     groupActivities: {
       en: 'Guidance, information, mobility, visibility, logistics coordination, customer services and other commercial solutions.',
       ar: 'التوجيه والمعلومات والتنقل والظهور وتنسيق الخدمات اللوجستية وخدمة العملاء وحلول تجارية أخرى.',
@@ -610,13 +596,6 @@ export const t = {
       ar: 'تيسير التجارة والتجارة العابرة للحدود؛ تطوير ممرات التجارة وإدارتها.',
       fr: 'Facilitation des échanges et commerce transfrontalier ; développement et gestion de corridors commerciaux.',
       zh: '贸易便利化与跨境商务；开发与管理贸易通道。',
-    },
-    noteTag: { en: 'Registration Note', ar: 'ملاحظة التسجيل', fr: 'Note d\'Enregistrement', zh: '注册说明' },
-    noteTxt: {
-      en: 'Both companies hold an Attestation of Business Creation issued by the Enterprise Creation Procedure Centre for the South West, Limbe (CFCE), under the Small and Medium-Sized Enterprises Promotion Agency (APME). Incorporation does not alter SWAQAR\'s Phase I status: no corridor is operationally active.',
-      ar: 'تحمل الشركتان شهادة إنشاء مؤسسة صادرة عن مركز إجراءات إنشاء المؤسسات للجنوب الغربي، ليمبي (CFCE)، التابع لوكالة ترقية المؤسسات الصغيرة والمتوسطة (APME). لا يغيّر التأسيس وضع سواقر في المرحلة الأولى: لا يوجد ممر نشط تشغيلياً.',
-      fr: 'Les deux sociétés détiennent une Attestation de Création d\'Entreprise délivrée par le Centre de Formalités de Création d\'Entreprise du Sud-Ouest, Limbe (CFCE), relevant de l\'Agence de Promotion des Petites et Moyennes Entreprises (APME). La constitution ne modifie pas le statut de Phase I de SWAQAR : aucun corridor n\'est opérationnellement actif.',
-      zh: '两家公司均持有由中小企业促进局 (APME) 下属西南大区林贝企业设立手续中心 (CFCE) 颁发的企业设立证明。公司注册不改变 SWAQAR 的第一阶段状态：目前尚无任何通道处于实际运营状态。',
     },
     footerLine: {
       en: 'SWAQAR Group Limited · Reg. TPI/RC/BUA/2026/B/0267 · SWAQAR Trade Limited · Reg. TPI/RC/BUA/2026/B/0319 · Buea, Republic of Cameroon',

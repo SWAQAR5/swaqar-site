@@ -23,7 +23,7 @@ export default function SiteFooter({ locale }: { locale: string }) {
           <div className="foot-col"><h3>{tx(t.footer.corridorRegions, lang)}</h3><ul><li><a href={`/${locale}#corridors`}>{tx(t.footer.footerLinks.africaME, lang)}</a></li><li><a href={`/${locale}#corridors`}>{tx(t.footer.footerLinks.meAsia, lang)}</a></li><li><a href={`/${locale}#corridors`}>{tx(t.footer.footerLinks.africaAsia, lang)}</a></li><li><a href={`/${locale}/model`}>{tx(t.footer.footerLinks.gateProcess, lang)}</a></li></ul></div>
         </div>
         <p className="foot-legal">{tx(t.footer.legal, lang)}</p>
-        <p className="foot-legal foot-reg"><a href={`/${locale}#registered`}>{tx(t.registration.footerLine, lang)}</a></p>
+        <p className="foot-legal foot-reg"><a href={`/${locale}/legal`}>{tx(t.registration.footerLine, lang)}</a></p>
         <div className="foot-btm">
           <div style={{display:'flex',gap:'24px',alignItems:'center',flexWrap:'wrap'}}>
             <span className="foot-copy">© {new Date().getFullYear()} {tx(t.footer.copyright, lang)}</span>
@@ -32,6 +32,8 @@ export default function SiteFooter({ locale }: { locale: string }) {
           <div className="foot-badges">{(t.footer.badges[lang] ?? t.footer.badges['en']).map((badge, i) => <span className="foot-badge" key={i}>{badge}</span>)}</div>
           <a href="https://swaqargroup.com" target="_blank" rel="noopener noreferrer" style={{fontSize:'.62rem',letterSpacing:'.1em',color:'rgba(255,255,255,.35)',textDecoration:'none',marginLeft:'auto'}}>{tx(t.footer.parentLink, lang)}</a>
           <Link href={`/${locale}/privacy`} style={{fontSize:'.62rem',letterSpacing:'.1em',color:'rgba(255,255,255,.35)',textDecoration:'none'}}>{tx(t.footer.privacyPolicy, lang)}</Link>
+          <Link href={`/${locale}/legal`} style={{fontSize:'.62rem',letterSpacing:'.1em',color:'rgba(255,255,255,.35)',textDecoration:'none'}}>{tx(t.footer.legalNotice, lang)}</Link>
+          <Link href={`/${locale}/terms`} style={{fontSize:'.62rem',letterSpacing:'.1em',color:'rgba(255,255,255,.35)',textDecoration:'none'}}>{tx(t.footer.termsOfUse, lang)}</Link>
         </div>
       </div>
     </footer>

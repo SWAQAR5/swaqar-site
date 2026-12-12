@@ -58,7 +58,7 @@ export default function PrivacyPolicy() {
             {
               num: '01',
               title: 'Data Controller',
-              body: 'SWAQAR Group is the data controller for personal data collected through this website. Institutional inquiries and associated personal data are processed by SWAQAR Group under its governance framework and applicable data protection legislation, including the Saudi Personal Data Protection Law (PDPL) and, where applicable, the European General Data Protection Regulation (GDPR).'
+              body: 'SWAQAR Group Limited (Business Registration No. TPI/RC/BUA/2026/B/0267, registered office Vasingi Quarters, Buea, Republic of Cameroon) is the data controller for personal data collected through this website. The website is operated by SWAQAR Trade Limited (Business Registration No. TPI/RC/BUA/2026/B/0319); full company details are in the Legal Notice at swaqar.com/en/legal. Institutional inquiries and associated personal data are processed by SWAQAR Group under its governance framework and applicable data protection legislation, including the Saudi Personal Data Protection Law (PDPL) and, where applicable, the European General Data Protection Regulation (GDPR).'
             },
             {
               num: '02',
@@ -140,10 +140,12 @@ export default function PrivacyPolicy() {
 
       <footer style={{background:'var(--ink-deep)',borderTop:'1px solid rgba(184,146,58,.18)',padding:'32px 0'}}>
         <div className="wrap" style={{maxWidth:'860px',margin:'0 auto',padding:'0 60px',display:'flex',justifyContent:'space-between',alignItems:'center',flexWrap:'wrap',gap:'12px'}}>
-          <span style={{fontSize:'.62rem',letterSpacing:'.1em',color:'rgba(255,255,255,.22)'}}>© {new Date().getFullYear()} SWAQAR Group · All rights reserved</span>
+          <span style={{fontSize:'.62rem',letterSpacing:'.1em',color:'rgba(255,255,255,.22)'}}>© {new Date().getFullYear()} SWAQAR Group Limited · All rights reserved</span>
           <div style={{display:'flex',gap:'24px'}}>
             <Link href="/" style={{fontSize:'.62rem',letterSpacing:'.1em',color:'rgba(255,255,255,.22)',textDecoration:'none'}}>Home</Link>
-            <Link href="/privacy" style={{fontSize:'.62rem',letterSpacing:'.1em',color:'var(--gold)',textDecoration:'none'}}>Privacy Policy</Link>
+            <Link href="/en/legal" style={{fontSize:'.62rem',letterSpacing:'.1em',color:'rgba(255,255,255,.22)',textDecoration:'none'}}>Legal Notice</Link>
+            <Link href="/en/terms" style={{fontSize:'.62rem',letterSpacing:'.1em',color:'rgba(255,255,255,.22)',textDecoration:'none'}}>Terms of Use</Link>
+            <Link href="/en/privacy" style={{fontSize:'.62rem',letterSpacing:'.1em',color:'var(--gold)',textDecoration:'none'}}>Privacy Policy</Link>
           </div>
         </div>
       </footer>
