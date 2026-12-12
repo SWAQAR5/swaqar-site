@@ -425,10 +425,9 @@ section{position:relative;padding:104px 0}
 .id-col-yes .id-txt{font-size:.83rem;color:rgba(255,255,255,.7);line-height:1.5;text-align:left}
 .id-col-no .id-txt{font-size:.83rem;color:var(--body);line-height:1.5;text-align:left}
 
-/* Registered entities (Identity section) — label/value rows on the existing .id-col-yes surface. */
-.reg-block{margin-top:72px;scroll-margin-top:96px}
-.reg-h{font-family:var(--serif);font-size:clamp(20px,2vw,30px);font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:0}
+/* Registered entities (Legal Notice page) — label/value rows on the existing .id-col-yes surface. */
 .reg-grid{margin-top:32px}
+.reg-stack .reg-fact{grid-template-columns:1fr;gap:4px}
 .reg-name{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--white);margin-bottom:20px;line-height:1.25}
 .reg-facts{margin:0}
 .reg-fact{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
