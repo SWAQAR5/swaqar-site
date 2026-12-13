@@ -86,6 +86,10 @@ export default function HomeClient({ locale }: { locale: string }) {
       </div>
 
       <section className="hero" id="home">
+        {/* Design refresh v2: cinematic layer — slow drift + sheen of the gold network, screen-
+            blended over the globe image and masked clear of the globe. Swap for footage later;
+            static under reduced motion. */}
+        <div className="hero-cine" aria-hidden="true" />
         <div className="hero-text-scrim" />
         <div className="hero-body">
           <div className="eyebrow r"><div className="eyebrow-line"></div><span className="eyebrow-text"><span className="eyebrow-text-l1">{tx(t.hero.eyebrowLine1, lang)}</span> <span className="eyebrow-text-l2">{tx(t.hero.eyebrowLine2, lang)}</span></span></div>
@@ -172,6 +176,9 @@ export default function HomeClient({ locale }: { locale: string }) {
       </section>
 
       <div className="gold-rule" />
+
+      {/* Design refresh v2: decorative cinematic band (photo/video slot). */}
+      <div className="visual-band" aria-hidden="true"><div className="visual-band-media" data-parallax /></div>
 
       <section className="mission" id="mission">
         <div className="wrap">

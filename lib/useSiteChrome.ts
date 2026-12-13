@@ -36,10 +36,27 @@ export function useSiteChrome(lang: Lang) {
     // state inside SiteHeader itself (see the comment there for why: this effect's mount-once
     // getElementById+addEventListener pattern stopped working after an App Router navigation
     // to a different locale recreated the underlying DOM nodes).
+    // Design refresh v2: parallax for decorative [data-parallax] layers (rAF-throttled, off
+    // under reduced motion).
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    const onParallax = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        document.querySelectorAll<HTMLElement>('[data-parallax]').forEach(el => {
+          const r = el.parentElement!.getBoundingClientRect();
+          const p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+          el.style.setProperty('--band-y', `${(-p * 60).toFixed(1)}px`);
+        });
+      });
+    };
+    if (!reduce) { window.addEventListener('scroll', onParallax, { passive: true }); onParallax(); }
     document.querySelectorAll('.stat-n').forEach(c => {
       const tgt = c.textContent || '';
       const num = parseFloat(tgt);
       if (isNaN(num)) return;
+      if (reduce) return; // show the final value, no count-up
       c.textContent = '0';
       const io2 = new IntersectionObserver(entries => {
         entries.forEach(e => {
@@ -58,6 +75,7 @@ export function useSiteChrome(lang: Lang) {
     return () => {
       document.removeEventListener('mousemove', onMove);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', onParallax);
     };
   }, []);
 
