@@ -914,3 +914,84 @@ html[dir="rtl"] p,html[dir="rtl"] .sec-p,html[dir="rtl"] .arm-desc,html[dir="rtl
 /* French — LTR, no layout changes needed */
 /* FR content will use the same LTR layout as EN */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}}
+
+/* =====================================================================================
+   DESIGN REFRESH v2 (proposal, 2026-12) — layout, rhythm, motion and visual slots only.
+   No copy, palette, type families or logo changed (swaqar-web rules). Everything below
+   degrades to a static, fully visible page under prefers-reduced-motion.
+   ===================================================================================== */
+
+/* G1 · Header: the mobile-only language row was also rendering on desktop as a 2nd switcher
+   next to the logo. Desktop keeps the single right-hand .lang-toggle. */
+@media(min-width:769px){.lang-toggle-mobile-item{display:none}}
+nav.scrolled{background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+
+/* G2 · Reading: justified text created uneven word gaps ("rivers"), worst in narrow cards.
+   Ragged-start alignment + pretty wrapping, as on Stripe/IFC/McKinsey long-form pages. */
+.hero-desc,.sec-p,.cor-gov-note-txt,.cor-active-desc,.cor-focus-txt,.cor-eval-body,.cor-eval-note,
+.arm-desc,.abx-p,.gov-desc,.gov-note-txt,.con-info-p,.con-detail-val,.foot-legal,.mv-block-p,.mv-intent-txt{text-align:start;text-wrap:pretty}
+.sec-h,.hero-h1,.mv-block-h,.reg-name{text-wrap:balance}
+
+/* G3 · Scroll progress hairline (pure CSS scroll timeline; ignored by browsers without it). */
+@supports (animation-timeline: scroll()){
+  body::before{content:'';position:fixed;top:0;left:0;right:0;height:2px;z-index:1100;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);animation:swq-progress linear both;animation-timeline:scroll(root)}
+  @keyframes swq-progress{to{transform:scaleX(1)}}
+}
+
+/* G4 · Motion system: one easing, shorter travel, staggered by data-d. */
+.r{transform:translateY(14px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.r[data-d="1"]{transition-delay:.08s}.r[data-d="2"]{transition-delay:.16s}.r[data-d="3"]{transition-delay:.24s}.r[data-d="4"]{transition-delay:.32s}
+
+/* H1 · Hero: "Corridors / of Trust" on two lines; cinematic backdrop = slow drift of the gold
+   network visual behind the globe (swap for footage later via .hero-cine). */
+@media(min-width:769px){.hero-h1 em{display:inline}} /* phones keep 3 lines: the corner globe is positioned beside "of / Trust" */
+.hero-cine{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle at 65% 55%,transparent 0 17vw,#000 30vw);mask-image:radial-gradient(circle at 65% 55%,transparent 0 17vw,#000 30vw)}
+.hero-cine::before{content:'';position:absolute;inset:-6%;background:url(/visuals/gold-network.webp) 70% 55%/cover no-repeat;opacity:.55;animation:swq-drift 38s ease-in-out infinite alternate}
+.hero-cine::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(184,146,58,.16) 50%,transparent 58%);background-size:250% 100%;animation:swq-sheen 14s linear infinite}
+@media(max-width:768px){.hero-cine{-webkit-mask-image:linear-gradient(to bottom,transparent 0 58%,#000 82%);mask-image:linear-gradient(to bottom,transparent 0 58%,#000 82%)}.hero-cine::before{background-position:60% 90%;opacity:.45}}
+@keyframes swq-drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2%,-1.5%,0)}}
+@keyframes swq-sheen{from{background-position:120% 0}to{background-position:-120% 0}}
+.hero-btns .btn-gold,.hero-btns .btn-ghost-light{padding-block:15px}
+@media(min-width:1200px){.hero-body{max-width:700px}.hero-desc{max-width:46ch}}
+
+/* H2 · Cinematic visual band between sections (decorative; slot for photo/video later). */
+.visual-band{position:relative;height:clamp(260px,38vw,520px);overflow:hidden;background:var(--ink)}
+.visual-band-media{position:absolute;inset:-12% 0;background:url(/visuals/gold-network.webp) center/cover no-repeat;will-change:transform;transform:translate3d(0,var(--band-y,0px),0) scale(1.08)}
+.visual-band::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,.55),rgba(11,31,58,0) 30%,rgba(11,31,58,0) 70%,rgba(11,31,58,.75))}
+.visual-band-slot{position:absolute;right:24px;bottom:18px;z-index:1;font-size:.52rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+
+/* H3 · Identity: medallion sat half outside the card's bottom corner over the signature;
+   seat it on the gold top edge as a seal instead. */
+.id-medallion{top:-42px;bottom:auto;right:32px;width:84px;height:84px;box-shadow:0 0 0 6px var(--parchment)}
+@media(max-width:768px){.id-medallion{right:20px;width:72px;height:72px;top:-36px}}
+
+/* H4 · Readiness tracker: the four label tiles read as empty boxes — give each a pending
+   status marker so the row reads as a checklist "in preparation" (no new copy). */
+.reality .pillar{position:relative;padding-inline-start:52px}
+.reality .pillar::before{content:'';position:absolute;inset-inline-start:22px;top:50%;width:14px;height:14px;margin-top:-7px;border:1.5px solid var(--gold);border-radius:50%;background:conic-gradient(var(--gold) 0 25%,transparent 0)}
+
+/* H5 · Governance cards: equal heights, calmer measure. */
+.gov-desc{line-height:1.75}
+
+/* P1 · Model page: bigger gate numerals, spine draws in when revealed. */
+.model-gate-numeral{font-size:2.4rem}
+.model-gate-title{font-size:.8rem}
+.model-spine.r .model-spine-line-svg path,.model-spine.r .model-spine-line-svg line{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) .3s}
+.model-spine.r.up .model-spine-line-svg path,.model-spine.r.up .model-spine-line-svg line{stroke-dashoffset:0}
+.gates{position:relative;overflow:hidden}
+.gates::after{content:'';position:absolute;right:-8%;top:-10%;width:60%;height:120%;background:url(/visuals/gold-network-sm.webp) center/cover no-repeat;opacity:.08;mix-blend-mode:multiply;pointer-events:none}
+
+/* P2 · Strategic Arms: arms 02–07 have no locked descriptions yet, so the fixed 120px rows
+   rendered as six tall empty boxes. Rows size to content; the foundation panel stays in view. */
+.arm{min-height:0;padding:20px 22px}
+@media(min-width:900px){.abx{position:sticky;top:104px}}
+
+/* Footer: the non-link "Buea · Cameroon" was at ~2.4:1 contrast. */
+.foot-col li[style]{color:rgba(255,255,255,.6) !important}
+
+@media(prefers-reduced-motion:reduce){
+  .hero-cine::before,.hero-cine::after{animation:none}
+  .visual-band-media{transform:none}
+  .model-spine.r .model-spine-line-svg path,.model-spine.r .model-spine-line-svg line{stroke-dashoffset:0;transition:none}
+  body::before{display:none}
+}
